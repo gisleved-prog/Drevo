@@ -18,7 +18,7 @@ button.main{background:var(--gold);color:#2a1d10;font-weight:700}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.fam #edit,.fam #del,.fam #pm,.fam #pd{display:none!important}#warn{display:none}.fam #warn{display:block}body:not(.fam) #boss{display:none}
+.fam #del,.fam #pd{display:none!important}#warn{display:none}.fam #warn{display:block}body:not(.fam) #boss{display:none}
 #inst{position:fixed;left:10px;right:10px;bottom:70px;z-index:12;background:var(--card);color:var(--cink);border-radius:14px;padding:10px 10px 10px 14px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px #0008;max-width:520px;margin:auto;line-height:1.2}#inst span{flex:1}#in{background:none;color:inherit;padding:8px}#iy{background:var(--gold);color:#2a1d10;font-weight:700}
 @supports(height:100dvh){html,body{height:100dvh}}
 </style></head><body>
@@ -145,7 +145,7 @@ figcaption{display:grid;gap:4px;padding:10px 12px 12px;font-size:16px}figcaption
 <dialog id="how"><div class="in"><h2>Значок на айфоне</h2><ol style="margin:0;padding-left:26px;display:grid;gap:12px"><li><span id="hs">Нажмите значок</span> <svg class="shr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.5 12 3l4 3.5M7 10H5v11h14V10h-2"/></svg></li><li>Прокрутите список вниз и выберите <b>«На экран „Домой“»</b></li><li>Нажмите <b>«Добавить»</b></li></ol><p>На экране телефона появится золотое дерево. Дальше открывайте древо с него.</p><div class="row"><button class="main" id="hw">Понятно</button></div></div></dialog>
 <dialog id="hd"><div class="in"><h2>Для родных</h2>
  <p>Нажмите на имя, чтобы поставить фото или добавить родителей, братьев и сестёр, супруга и детей. Всё сразу появляется в общем древе.</p>
- <p id="warn">Добавлять могут все, а исправлять и удалять только хозяин древа. Если ошиблись, напишите ему.</p>
+ <p id="warn">Добавлять и исправлять могут все, удалять может только хозяин древа. Если появилась лишняя запись, напишите ему.</p>
  <div class="row"><button class="main" id="inv">Пригласить родных</button></div>
  <p>В приглашении семейная ссылка. По ней видно всё древо, поэтому отправляйте её только родным.</p>
  <div class="row"><button id="ibtn" hidden>Поставить значок на телефон</button><button id="boss">Я хозяин древа</button></div>
@@ -337,7 +337,7 @@ $('stage').onclick=e=>{const b=e.target.closest('.p');if(!b)return;const d=b.dat
 
 function say(t,u){$('tt').textContent=t;undo=u||null;$('tu').hidden=!u;$('toast').hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>$('toast').hidden=true,u?12000:5000)}
 $('tu').onclick=()=>{const u=undo;$('toast').hidden=true;u?.()};
-const WHY={code:'Код больше не действует. Попросите у родных новую ссылку.',denied:'Здесь уже есть запись. Исправить её может только хозяин древа.',gone:'Эту запись уже удалили.',full:'Место в древе закончилось.',many:'На сегодня добавлено слишком много. Попробуйте завтра.',busy:'Сейчас древо дополняет кто-то ещё. Попробуйте через минуту.',bad:'Так связать людей нельзя. Проверьте, кого выбрали.'},why=e=>WHY[e?.code]?WHY[e.code]:'Не удалось сохранить. Проверьте связь и попробуйте ещё раз.';
+const WHY={code:'Код больше не действует. Попросите у родных новую ссылку.',denied:'Так сделать может только хозяин древа. Напишите ему.',gone:'Эту запись уже удалили.',full:'Место в древе закончилось.',many:'На сегодня добавлено слишком много. Попробуйте завтра.',busy:'Сейчас древо дополняет кто-то ещё. Попробуйте через минуту.',bad:'Так связать людей нельзя. Проверьте, кого выбрали.'},why=e=>WHY[e?.code]?WHY[e.code]:'Не удалось сохранить. Проверьте связь и попробуйте ещё раз.';
 
 // фотографии: файл уменьшается на телефоне и ложится в хранилище древа, в записи человека остаётся только его номер
 let store=null,busyP=false;const phs=p=>(Array.isArray(p?.photos)?p.photos:[]).filter(i=>/^[\w-]{8,80}$/.test(i)),PU=i=>window.DREVO_PHOTO?.(i)||'/_blob/'+i;
