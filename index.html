@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Семейное древо</title>
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#19150a">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Наше древо">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Наше древо">
 <link rel="apple-touch-icon" href="icon180.png"><link rel="icon" type="image/png" href="icon192.png">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +36,7 @@ header p{margin:3px 0 0;color:var(--soft);font-size:15px}
 </style>
 <header>
  <div><h1 id="title">Семейное древо</h1><p id="count">&nbsp;</p></div>
- <div class="bar"><input id="q" type="search" placeholder="Найти родных" aria-label="Найти родных" autocomplete="off"><button id="add" class="main">Добавить</button><button id="help">Для родных</button><div id="found" hidden></div></div>
+ <div class="bar"><input id="q" type="search" placeholder="Найти родных" aria-label="Найти родных" autocomplete="off"><button id="qs" type="button">Найти</button><button id="add" class="main">Добавить</button><button id="help">Для родных</button><div id="found" hidden></div></div>
 </header>
 <style>
 main{flex:1;position:relative;min-height:0}
@@ -142,11 +142,11 @@ figcaption{display:grid;gap:4px;padding:10px 12px 12px;font-size:16px}figcaption
  </form></div></dialog>
 <dialog id="gate"><div class="in"><h2 id="gt">Семейное древо</h2><p id="gp">Откройте ссылку из приглашения. Или скопируйте приглашение целиком и вставьте сюда.</p><form id="gf" style="grid-template-columns:1fr"><label><span id="gl">Приглашение</span><input id="gk" autocomplete="off" autocapitalize="off"></label><p id="ge2" style="color:#9b2418;font-weight:700" hidden></p><button class="main">Войти</button></form></div></dialog>
 <div id="inst" hidden><span>Поставьте древо на телефон, как приложение</span><button id="iy">Поставить</button><button id="in" aria-label="Скрыть">✕</button></div>
-<dialog id="how"><div class="in"><h2>Значок на айфоне</h2><ol style="margin:0;padding-left:22px;display:grid;gap:8px"><li>Нажмите «Поделиться»: квадрат со стрелкой вверх. Если его не видно, сначала нажмите «…».</li><li>Выберите «На экран „Домой“». Возможно, список надо прокрутить вниз.</li><li>Нажмите «Добавить».</li></ol><p>На экране появится золотое дерево. Открывайте древо с него.</p><div class="row"><button class="main" id="hw">Понятно</button></div></div></dialog>
+<dialog id="how"><div class="in"><h2>Значок на айфоне</h2><ol style="margin:0;padding-left:26px;display:grid;gap:12px"><li><span id="hs">Нажмите значок</span> <svg class="shr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.5 12 3l4 3.5M7 10H5v11h14V10h-2"/></svg></li><li>Прокрутите список вниз и выберите <b>«На экран „Домой“»</b></li><li>Нажмите <b>«Добавить»</b></li></ol><p>На экране телефона появится золотое дерево. Дальше открывайте древо с него.</p><div class="row"><button class="main" id="hw">Понятно</button></div></div></dialog>
 <dialog id="hd"><div class="in"><h2>Для родных</h2>
  <p>Нажмите на имя, чтобы поставить фото или добавить родителей, братьев и сестёр, супруга и детей. Всё сразу появляется в общем древе.</p>
  <p id="warn">Добавлять могут все, а исправлять и удалять только хозяин древа. Если ошиблись, напишите ему.</p>
- <div class="row"><button class="main" id="inv">Скопировать приглашение</button></div>
+ <div class="row"><button class="main" id="inv">Пригласить родных</button></div>
  <p>В приглашении семейная ссылка. По ней видно всё древо, поэтому отправляйте её только родным.</p>
  <div class="row"><button id="ibtn" hidden>Поставить значок на телефон</button><button id="boss">Я хозяин древа</button></div>
  <p>Кому трудно пользоваться древом, пусть ответит на анкету:</p>
@@ -161,6 +161,20 @@ figcaption{display:grid;gap:4px;padding:10px 12px 12px;font-size:16px}figcaption
 7. Семейные истории, которые помнишь</textarea>
  <div class="row"><button id="ca">Скопировать анкету</button><button id="ge" hidden>Скачать древо (GEDCOM)</button><button id="cg">Скопировать GEDCOM</button><button id="hx">Закрыть</button></div>
  <p style="color:var(--csoft);font-size:15px">GEDCOM понимают почти все программы для родословных. Сохраняйте копию время от времени.</p></div></dialog>
+<style>#qs{display:none}.shr{display:inline-block;vertical-align:-5px;width:26px;height:26px;color:#0a6cff}#how ol{font-size:19px;line-height:1.35}#how li::marker{font-weight:700}
+@media(max-width:700px){
+header{position:absolute;top:0;left:0;right:0;padding:calc(8px + env(safe-area-inset-top)) 14px 22px;background:linear-gradient(#0d0b05cc,#0d0b0566 60%,#0d0b0500);pointer-events:none;gap:0}
+header h1{font-size:clamp(16px,4.9vw,20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;text-shadow:0 1px 6px #000}header p{display:none}
+.bar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;gap:6px;flex-wrap:nowrap;pointer-events:auto;z-index:4}
+.bar button{flex:1 1 auto;min-height:48px;padding:6px 4px;font-weight:700;font-size:15.5px;white-space:nowrap;box-shadow:0 3px 12px #0008}
+.bar #qs{display:block}.bar #zf{background:var(--card);color:var(--cink)}
+.bar #q{display:none;position:fixed;top:calc(8px + env(safe-area-inset-top));left:10px;right:10px;width:auto;min-height:50px;z-index:9;box-shadow:0 6px 20px #000a;font-size:18px}.bar.find #q{display:block}
+.bar #found{position:fixed;top:calc(64px + env(safe-area-inset-top));left:10px;right:10px;width:auto;max-height:42vh}.bar #found button{box-shadow:none;white-space:normal;font-weight:400;font-size:18px}
+#zoom{display:none}#toast{bottom:calc(66px + env(safe-area-inset-bottom))}#inst{bottom:calc(66px + env(safe-area-inset-bottom))!important}
+dialog .in{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+@media(max-width:350px){.bar button{font-size:14px;padding:6px 5px}}
+</style>
 <script>
 // Связь приложения с таблицей хозяина. Здесь нет ни имён, ни кодов: они приходят по семейной ссылке.
 {
@@ -188,7 +202,7 @@ $('boss').onclick=()=>{$('hd').close();$('gk').value='';ask();own=true;$('gt').t
 $('gf').onsubmit=async e=>{e.preventDefault();const t=$('gk').value.trim();if(own){const old=me;me={s:old.s,k:t};try{const q=await call('list',{rev:''});if(!q.boss)throw{code:'code'};rev='';last={k:t};save();take(q);$('gate').close();say2('Вы вошли как хозяин')}catch(x){me=old;$('ge2').hidden=false;$('ge2').textContent=x.code==='code'?'Код не подошёл. Проверьте его.':'Нет связи. Попробуйте ещё раз.'}return}const n=parse(t)||(me&&/^[\w-]{6,40}$/.test(t)?{s:me.s,k:t}:null);if(!n)return ask('Не вижу ссылки. Скопируйте приглашение целиком и вставьте сюда.');me=n;asking=false;$('gate').close();rev='';last={};shown=true;save();pull()};
 window.addEventListener('hashchange',()=>{const n=parse(location.hash);if(n&&(n.s!==me?.s||n.k!==me?.k)){mem.set('drevo-me','#s='+n.s+'&k='+n.k);location.reload()}});
 $('inv').onclick=async()=>{const t=$('title').textContent+'. Открой ссылку, найди себя, поставь фото и допиши родных:\n'+location.origin+location.pathname+'#s='+me.s+'&k='+(fam||me.k)+'\n\nСсылка только для семьи.';
- try{await navigator.clipboard.writeText(t);$('inv').textContent='Скопировано'}catch{$('ank').value=t;$('ank').focus();$('ank').select();$('inv').textContent='Скопируйте текст ниже'}};
+ try{if(navigator.share&&navigator.maxTouchPoints){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);$('inv').textContent='Скопировано'}catch(e){if(e?.name==='AbortError')return;$('ank').value=t;$('ank').focus();$('ank').select();$('inv').textContent=document.execCommand('copy')?'Скопировано':'Скопируйте текст ниже'}};
 setInterval(()=>{if(!document.hidden)pull()},45000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});window.addEventListener('online',pull);
 
@@ -209,18 +223,26 @@ const upload=async(blob,person)=>{const im=await createImageBitmap(blob),s=Math.
  const full=await b64(blob),r=await call('photo',{person,big:full,small});T.set(r.id,'data:image/jpeg;base64,'+small);big.set(r.id,'data:image/jpeg;base64,'+full);return {id:r.id}};
 window.claude={use:async n=>n==='db'?{doc:p=>ref(p.split('/')[1]),collection:()=>({doc:()=>ref('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)),onSnapshot:f=>{cb=f;pull()}})}
  :n==='assets'?{upload}
- :n==='downloads'?{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}}:null};
+ :n==='downloads'&&!/DrevoApp/.test(navigator.userAgent)?{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}}:null};
 
 // значок на телефоне
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),app=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;let ev=null;
 // на айфоне значок запоминает открытую ссылку, поэтому описание приложения там не подключаем
 if(!ios){const l=document.createElement('link');l.rel='manifest';l.href='app.webmanifest';document.head.append(l)}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-const bar=()=>{if(!app&&me&&!asking&&!mem.get('drevo-bar')&&(ios||ev)&&navigator.maxTouchPoints)$('inst').hidden=false};
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('ibtn').hidden=false;setTimeout(bar,6000)});
-if(ios&&!app){$('ibtn').hidden=false;setTimeout(bar,9000)}
-const put=async()=>{$('inst').hidden=true;mem.set('drevo-bar','1');if($('hd').open)$('hd').close();if(ev){ev.prompt();ev=null}else $('how').showModal()};
-$('iy').onclick=$('ibtn').onclick=put;$('in').onclick=()=>{$('inst').hidden=true;mem.set('drevo-bar','1')};$('hw').onclick=()=>$('how').close();
+const apk=/DrevoApp/.test(navigator.userAgent);let hush=apk||app;
+const bar=()=>{if(hush||asking||!me||!(ios||ev)||!navigator.maxTouchPoints)return;if(document.querySelector('dialog[open]'))return setTimeout(bar,4000);$('inst').hidden=false};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('ibtn').hidden=false;setTimeout(bar,3000)});
+window.addEventListener('appinstalled',()=>{hush=true;$('inst').hidden=true});
+if(ios&&!app){$('ibtn').hidden=false;$('hs').textContent=/CriOS/.test(navigator.userAgent)?'Нажмите вверху, рядом с адресом, значок':/FxiOS|EdgiOS|YaBrowser/.test(navigator.userAgent)?'В меню браузера нажмите значок':'Внизу экрана нажмите значок (или сначала «…»)';setTimeout(bar,3000)}
+const put=async()=>{$('inst').hidden=true;if($('hd').open)$('hd').close();if(ev){ev.prompt();ev=null}else $('how').showModal()};
+$('iy').onclick=$('ibtn').onclick=put;$('in').onclick=()=>{hush=true;$('inst').hidden=true};
+// на телефоне поиск открывается кнопкой, «Всё древо» стоит в нижнем ряду
+const small=matchMedia('(max-width:700px)'),lay=()=>{if(small.matches)document.querySelector('.bar').insertBefore($('zf'),$('help'));else $('zoom').insertBefore($('zf'),$('zi'));$('help').textContent=small.matches?'Родным':'Для родных'};lay();small.addEventListener('change',lay);
+$('qs').onclick=()=>{const b=document.querySelector('.bar'),on=b.classList.toggle('find');if(on)$('q').focus();else{$('q').value='';$('found').hidden=true}};
+$('q').addEventListener('blur',()=>setTimeout(()=>{if(!$('q').value)document.querySelector('.bar').classList.remove('find')},150));
+$('found').addEventListener('click',()=>setTimeout(()=>{if($('found').hidden)document.querySelector('.bar').classList.remove('find')},50));
+$('hw').onclick=()=>$('how').close();
 }
 </script>
 <script>
@@ -471,7 +493,7 @@ void main(){vec2 p=u;vec3 b=textureLod(m,u,4.5).rgb;float au=smoothstep(.16,.42,
    const e=(n,v)=>gl.uniform4f(U(n),...v);e('c',S.cm||S.crown);e('l',S.lf);e('g',S.rf);gl.uniform2f(U('w'),...S.water);gl.uniform1f(U('ar'),i.width/i.height)}
   frame();if(changed&&D3.on)D3.rebuild()};
  const frame=()=>{if(!img)return;const W=img.width,H=img.height,[x0,y0,x1,y1]=S.box;s0=Math.max(cw/W,ch/H);ox=clamp(cw/2-(x0+x1)/2*W*s0,cw-W*s0,0);oy=clamp(ch/2-(y0+y1)/2*H*s0,ch-H*s0,0)};
- const resize=()=>{cw=box.clientWidth||1;ch=box.clientHeight||1;for(const c of[gc,fx]){c.width=Math.round(cw*pr);c.height=Math.round(ch*pr)}if(!S||kind!==want2())scene().catch(()=>{});frame()};
+ const resize=()=>{cw=box.clientWidth||1;ch=box.clientHeight||1;for(const c of[gc,fx]){c.width=Math.round(cw*pr);c.height=Math.round(ch*pr)}if(!S||kind!==want2())scene().catch(()=>{});frame();if(D3.on&&img&&S&&kind===want2()&&Math.abs(Math.min(1,cw/(img.width*s0))-(D3.kx||0))>.01)D3.rebuild()};
 
  // ---- где кому расти ----
  D3.rebuild=()=>{if(!S)return;const F=build(),all3=[],T0=F[0];nodes=[];links=[];if(!T0)return lab.innerHTML='';
@@ -507,6 +529,7 @@ void main(){vec2 p=u;vec3 b=textureLod(m,u,4.5).rgb;float au=smoothstep(.16,.42,
   // пока ни с кем не связанные семьи ждут у подножия
   F.slice(1).filter(U=>!done.has(U)).forEach((U,i)=>{put(U,[.1,.9,.22,.78][i%4],.93-(i>>2)*.07);small(U,0,-1,.8)});
   for(const u of all3)if(!u.ok){put(u,u.up?.x??.5,(u.up?.y??.9)-.04);if(u.up)links.push([u.up,u])}
+  const kx=D3.kx=Math.min(1,cw/(img.width*s0));if(kx<1)all3.forEach(u=>u.x=.5+(u.x-.5)*kx);
   const had=document.activeElement?.dataset?.k;lab.innerHTML=all3.map(u=>`<div class="g${(u.main||G.has(u)||rows[-1].some(r=>r.u===u))&&u.cards.length>1?' two':''}"${u.hide?' hidden':''}>${u.cards.map(cardHtml).join('')}</div>`).join('');
   nodes=all3.map((u,i)=>({u,el:lab.children[i],on:true,bud:!!u.cards[0].bud,hide:u.hide,main:u.main?1:0,side:G.has(u)?1:0,ids:u.cards.filter(c=>!c.g&&!c.bud).map(c=>c.p.id)}));nodes.forEach(n=>{n.w=n.el.offsetWidth;n.h=n.el.offsetHeight});
   if(had)[...lab.querySelectorAll('.t')].find(e=>e.dataset.k===had)?.focus({preventScroll:true})};
